@@ -31,8 +31,8 @@ public static class BManagerUpdateChecker
         EditorApplication.delayCall += () => Check(false);
     }
 
-    [MenuItem("UniMuse.lab/B-Manager Check for Updates")]
-    private static void CheckManually() { Check(true); }
+    /// <summary>手動確認（ウィンドウの設定パネルのボタン）。24時間の間隔制限を無視して即確認する。</summary>
+    public static void CheckNow() { Check(true); }
 
     private static async void Check(bool manual)
     {

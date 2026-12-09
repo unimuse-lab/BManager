@@ -527,6 +527,14 @@ public class BManagerWindow : EditorWindow
         {
             EditorGUILayout.LabelField(BManagerL10n.Tr("settings.title"), EditorStyles.boldLabel);
 
+            // バージョンと更新確認
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField(BManagerL10n.Tr("settings.version", BManagerDistribution.CurrentVersion));
+                if (GUILayout.Button(BManagerL10n.TrUpdate("update.checkNow"), GUILayout.Width(120)))
+                    BManagerUpdateChecker.CheckNow();
+            }
+
             // 表示言語
             EditorGUI.BeginChangeCheck();
             var lang = (BManagerL10n.Lang)EditorGUILayout.EnumPopup(
