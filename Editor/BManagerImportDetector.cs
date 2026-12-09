@@ -115,8 +115,14 @@ public class BManagerImportDetector : AssetPostprocessor
         // package import 中でなければ何もしない（通常インポートには反応しない）
         if (!_isImportingPackage) return;
 
+        string ownFolder = BManagerDistribution.InstallFolder;
         foreach (string assetPath in importedAssets)
         {
+            // unitypackage 版の B-Manager 自身の更新（Assets/UniMuse.lab/B-Manager）には反応しない
+            if (!string.IsNullOrEmpty(ownFolder) &&
+                (assetPath == ownFolder || assetPath.StartsWith(ownFolder + "/") || ownFolder.StartsWith(assetPath + "/")))
+                continue;
+
             // Assets/RootFolder/... の形式から Assets/RootFolder を取り出す
             string[] parts = assetPath.Split('/');
             if (parts.Length < 2) continue;

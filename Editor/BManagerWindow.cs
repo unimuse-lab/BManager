@@ -254,6 +254,7 @@ public class BManagerWindow : EditorWindow
         EnsureStyles();
         if (needsRefreshData) RefreshData();
         if (needsRefilter)    UpdateFilteredList();
+        BManagerUpdateChecker.DrawNoticeBar();
         DrawMainContent();
     }
 
@@ -576,6 +577,10 @@ public class BManagerWindow : EditorWindow
                 if (GUILayout.Button(BManagerL10n.Tr("settings.clearHighlight"), GUILayout.Width(200)))
                     BManagerHighlight.Clear();
             }
+
+            BManagerMoveTracker.AskOnMoveOut = EditorGUILayout.ToggleLeft(
+                BManagerL10n.C("settings.askOnMoveOut", "settings.askOnMoveOut.tip"),
+                BManagerMoveTracker.AskOnMoveOut);
         }
     }
 

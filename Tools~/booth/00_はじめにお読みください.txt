@@ -1,0 +1,83 @@
+======================================================================
+  B-Manager v{version}  はじめにお読みください
+  UniMuse.lab
+======================================================================
+
+B-Manager は、Unity プロジェクト内のフォルダと BOOTH の商品情報を
+紐づけて管理するエディタ拡張です。
+
+
+■ 内容物
+----------------------------------------------------------------------
+  00_はじめにお読みください.txt  … このファイル
+  01_unitypackage版\
+      BManager_v{version}.unitypackage  … Unity にインポートするファイル
+  02_VCC版\
+      VCCにB-Managerを追加.url        … ダブルクリックで VCC に登録
+  LICENSE.txt                         … ライセンス（MIT）
+
+
+■ 導入方法（どちらか一方だけを選んでください）
+----------------------------------------------------------------------
+機能はどちらも同じです。
+
+【A】unitypackage で導入する
+  1. Unity でプロジェクトを開く
+  2. 「01_unitypackage版」の BManager_v{version}.unitypackage を
+     Unity の Project ウィンドウへドラッグ＆ドロップ
+     （またはメニュー Assets > Import Package > Custom Package...）
+  3. 「Import」を押す
+     → Assets/UniMuse.lab/B-Manager に入ります
+
+【B】VCC（VRChat Creator Companion）で導入する
+  1. 「02_VCC版」の「VCCにB-Managerを追加.url」をダブルクリック
+     → VCC が開き、リポジトリの追加画面が出るので「I Understand, Add Repository」を押す
+     ※ 開かない場合は VCC の Settings > Packages > Add Repository に
+        次の URL を貼り付けて追加してください
+        https://unimuse-lab.github.io/unimuse-vpm-repos/BManager/index.json
+  2. VCC でプロジェクトの「Manage Project」を開き、B-Manager の「＋」を押す
+
+!! 注意 !!
+  unitypackage 版と VCC 版を両方入れないでください。
+  同じスクリプトが 2 つ入るため、コンパイルエラーになります。
+
+
+■ 使い方（かんたん）
+----------------------------------------------------------------------
+  ・メニュー UniMuse.lab > B-Manager でウィンドウを開きます
+  ・Project ウィンドウでフォルダを右クリック > Register to B-Manager で登録します
+  ・BOOTH の商品 URL を入れると、商品名・サムネイルなどを自動で取得します
+  詳しい使い方: https://github.com/unimuse-lab/BManager
+
+
+■ 更新方法
+----------------------------------------------------------------------
+新しいバージョンが出ると、Unity 起動時（1日1回）にお知らせが表示されます。
+手動で確かめるときは メニュー UniMuse.lab > B-Manager Check for Updates。
+
+  ・unitypackage 版 : お知らせの「ダウンロード」から BOOTH を開き、
+                      新しい unitypackage を今の B-Manager の上にそのままインポート
+                      （古いものを削除する必要はありません）
+  ・VCC 版          : VCC で B-Manager を更新
+
+
+■ 導入方法を切り替えるとき
+----------------------------------------------------------------------
+先に古いほうを削除してから、新しいほうを導入してください。
+  ・unitypackage → VCC : Assets/UniMuse.lab/B-Manager フォルダを削除してから VCC で追加
+  ・VCC → unitypackage : VCC で B-Manager を削除してから unitypackage をインポート
+登録データ（Assets/UniMuseData/B-Manager）はそのまま引き継がれます。
+
+
+■ 動作環境
+----------------------------------------------------------------------
+  Unity 2022.3（VRChat 推奨バージョン）
+
+
+■ 免責事項
+----------------------------------------------------------------------
+  ・本ツールの使用によるデータ破損や不具合について、製作者は責任を負いません。
+    大切なプロジェクトはバックアップを取ってからお使いください。
+  ・情報の取得のため BOOTH へアクセスします。BOOTH の仕様変更により
+    自動取得が使えなくなる場合があります。
+  ・本ツールは個人による非公式ツールで、BOOTH・pixiv・VRChat とは関係ありません。

@@ -23,7 +23,13 @@ public static class BManagerHighlight
     public const string PREF_COLOR_G  = "BManager_HighlightColor_G";
     public const string PREF_COLOR_B  = "BManager_HighlightColor_B";
 
-    /// <summary>ハイライト対象（";" 区切り・上位階層から順）。</summary>
+    /// <summary>
+    /// ハイライト対象の GUID（";" 区切り・上位階層から順）。
+    /// パスではなく GUID で持つので、フォルダを移動・リネームしてもハイライトが付いていく。
+    /// </summary>
+    public const string PREF_GUIDS    = "BManager_HighlightGuids";
+
+    /// <summary>以前のバージョンが使っていたパス形式のキー（";" 区切り）。GUID 形式への移行元。</summary>
     public const string PREF_PATHS    = "BManager_LastRegisteredPaths";
 
     /// <summary>旧バージョンが使っていた単一パスのキー。読み込み時のフォールバックとして残す。</summary>
@@ -104,6 +110,7 @@ public static class BManagerHighlight
     public static void Set(string rootPath, string selectedPath)
     {
         string[] paths = BuildPaths(rootPath, selectedPath);
+        EditorPrefs.SetString(PREF_GUIDS, string.Join(";", ToGuids(paths)));
         EditorPrefs.SetString(PREF_PATHS, string.Join(";", paths));
         // 旧キーも更新しておく（他バージョンと行き来した場合の保険）
         EditorPrefs.SetString(PREF_PATH_LEGACY, paths.Length > 0 ? paths[0] : "");
@@ -112,12 +119,37 @@ public static class BManagerHighlight
 
     public static void Clear()
     {
+        EditorPrefs.DeleteKey(PREF_GUIDS);
         EditorPrefs.DeleteKey(PREF_PATHS);
         EditorPrefs.DeleteKey(PREF_PATH_LEGACY);
         EditorApplication.RepaintProjectWindow();
     }
 
-    public static string[] GetPaths()
+    /// <summary>ハイライト対象の GUID。旧形式（パス）しか無ければ GUID に変換して保存し直す。</summary>
+    public static string[] GetGuids()
+    {
+        if (EditorPrefs.HasKey(PREF_GUIDS))
+        {
+            string joined = EditorPrefs.GetString(PREF_GUIDS, "");
+            return string.IsNullOrEmpty(joined) ? new string[0] : joined.Split(';');
+        }
+        string[] guids = ToGuids(GetPaths());
+        EditorPrefs.SetString(PREF_GUIDS, string.Join(";", guids));
+        return guids;
+    }
+
+    private static string[] ToGuids(string[] paths)
+    {
+        var guids = new List<string>();
+        foreach (string p in paths)
+        {
+            string g = AssetDatabase.AssetPathToGUID(p);
+            if (!string.IsNullOrEmpty(g)) guids.Add(g);
+        }
+        return guids.ToArray();
+    }
+
+    private static string[] GetPaths()
     {
         string joined = EditorPrefs.GetString(PREF_PATHS, "");
         if (string.IsNullOrEmpty(joined))
@@ -144,17 +176,7 @@ public static class BManagerHighlight
     {
         if (!Enabled) return;
 
-        string[] paths = GetPaths();
-        if (paths.Length == 0) return;
-
-        string itemPath = AssetDatabase.GUIDToAssetPath(guid);
-        if (string.IsNullOrEmpty(itemPath)) return;
-
-        int level = -1;
-        for (int i = 0; i < paths.Length; i++)
-        {
-            if (paths[i] == itemPath) { level = i; break; }
-        }
+        int level = System.Array.IndexOf(GetGuids(), guid);
         if (level < 0) return;
 
         // 上の階層をより濃く塗り、階層の差が見た目で分かるようにする

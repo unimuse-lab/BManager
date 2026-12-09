@@ -13,12 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check version numbers
+        # タグ・package.json・BManagerVersion.Current の3つが揃っていないとリリースしない
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "\"version\": \"$v\"" package.json || { echo "package.json の version が $v ではありません"; exit 1; }
+          grep -q "Current = \"$v\"" Editor/BManagerVersion.cs || { echo "BManagerVersion.Current が $v ではありません"; exit 1; }
+
       - name: Create Zip
         # ルートフォルダを含まずにzip化する魔法のコマンド
-        run: zip -r com.unimuse.bmanager-${{ github.ref_name }}.zip . -x "*.git*" ".github*"
+        run: zip -r com.unimuse.bmanager-${{ github.ref_name }}.zip . -x "*.git*" ".github*" "Tools~*"
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v1
         with:
           files: com.unimuse.bmanager-${{ github.ref_name }}.zip
-

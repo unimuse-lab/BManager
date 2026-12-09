@@ -52,6 +52,18 @@ public static class BManagerL10n
         return string.Format(Tr(key), args);
     }
 
+    /// <summary>
+    /// 更新通知用の翻訳。表示言語の設定に韓国語は無いため、
+    /// OS の言語が韓国語のときだけ辞書の [2]（韓国語）を使う。
+    /// </summary>
+    public static string TrUpdate(string key, params object[] args)
+    {
+        string[] v;
+        if (!Table.TryGetValue(key, out v)) return key;
+        int i = Application.systemLanguage == SystemLanguage.Korean ? 2 : (int)Current;
+        return string.Format(i < v.Length ? v[i] : v[0], args);
+    }
+
     /// <summary>ラベル用 GUIContent を作る。tooltipKey を省略すると tooltip なし。</summary>
     public static GUIContent C(string key, string tooltipKey = null)
     {
@@ -128,6 +140,19 @@ public static class BManagerL10n
         { "settings.backup.tip",   new[] { "アイテム保存時に プロジェクトルート直下の UniMuseData/B-Manager/Backup（Assets の外）へテキスト(JSON)の控えを書き出します。.asset が壊れても内容を復元できます。",
                                            "Writes a JSON copy to UniMuseData/B-Manager/Backup (outside Assets) on every save so the data survives a broken .asset file." } },
         { "settings.openBackup",   new[] { "バックアップフォルダを開く", "Open backup folder" } },
+        { "settings.askOnMoveOut", new[] { "中のフォルダを外へ移動したら紐づけ先の変更を確認",
+                                           "Ask to relink when a subfolder is moved out" } },
+        { "settings.askOnMoveOut.tip", new[] { "紐づけフォルダの中にあったフォルダを外へ移動したとき、紐づけ先をそのフォルダに変えるか確認します。紐づけフォルダ自体の移動・リネームは確認なしで自動的に追従します。",
+                                           "When a folder inside a linked folder is moved outside it, asks whether to relink the item to that folder. Moving or renaming the linked folder itself is always followed automatically." } },
+
+        // ── フォルダ移動の追従 ────────────────────────────────
+        { "move.out.title",        new[] { "B-Manager: フォルダの移動", "B-Manager: Folder moved" } },
+        { "move.out.message",      new[] { "「{0}」の紐づけフォルダの中にあったフォルダが外へ移動されました。\n\n移動前: {1}\n移動後: {2}\n\n紐づけ先をこのフォルダに変更しますか？",
+                                           "A folder inside the linked folder of \"{0}\" was moved outside it.\n\nFrom: {1}\nTo: {2}\n\nRelink the item to this folder?" } },
+        { "move.out.empty",        new[] { "※ 元の紐づけフォルダ（{0}）は空になっています。", "Note: the current linked folder ({0}) is now empty." } },
+        { "move.out.relink",       new[] { "紐づけ先を変更", "Relink" } },
+        { "move.out.keep",         new[] { "そのまま", "Keep" } },
+        { "move.out.never",        new[] { "今後確認しない", "Don't ask again" } },
 
         // ── ツールメニュー ────────────────────────────────────
         { "tools.exportJson",      new[] { "JSONで書き出し...", "Export as JSON..." } },
@@ -254,5 +279,23 @@ public static class BManagerL10n
         { "backup.restore.confirm",new[] { "バックアップ（{0}件）から復元します。\n同じアセットに紐づく既存データは上書きされます。",
                                            "Restores {0} items from backup.\nExisting entries linked to the same asset are overwritten." } },
         { "backup.none",           new[] { "バックアップが見つかりませんでした。", "No backup was found." } },
+
+        // ── 更新通知  [2] = 한국어（TrUpdate 専用） ────────────
+        { "update.title",          new[] { "B-Manager 更新のお知らせ", "B-Manager Update", "B-Manager 업데이트 안내" } },
+        { "update.vcc",            new[] { "新しいバージョン（v{0}）が公開されています。\nVCC で B-Manager を更新してください。",
+                                           "A new version (v{0}) is available.\nPlease update B-Manager in VCC.",
+                                           "새 버전(v{0})이 공개되었습니다.\nVCC에서 B-Manager를 업데이트해 주세요." } },
+        { "update.booth",          new[] { "新しいバージョン（v{0}）が BOOTH で公開されています。\n更新するときは、ダウンロードした unitypackage を今の B-Manager の上にそのままインポートしてください。",
+                                           "A new version (v{0}) is available on BOOTH.\nTo update, import the downloaded unitypackage over your current B-Manager.",
+                                           "새 버전(v{0})이 BOOTH에 공개되었습니다.\n업데이트할 때는 다운로드한 unitypackage를 현재 B-Manager 위에 그대로 임포트해 주세요." } },
+        { "update.download",       new[] { "ダウンロード", "Download", "다운로드" } },
+        { "update.later",          new[] { "あとで", "Later", "나중에" } },
+        { "update.skip",           new[] { "このバージョンをスキップ", "Skip this version", "이 버전 건너뛰기" } },
+        { "update.ok",             new[] { "OK", "OK", "OK" } },
+        { "update.close",          new[] { "閉じる", "Close", "닫기" } },
+        { "update.upToDate",       new[] { "B-Manager は最新版です（v{0}）。", "B-Manager is up to date (v{0}).", "B-Manager는 최신 버전입니다(v{0})." } },
+        { "update.failed",         new[] { "更新を確認できませんでした。ネットワーク接続を確認してください。",
+                                           "Could not check for updates. Please check your network connection.",
+                                           "업데이트를 확인할 수 없습니다. 네트워크 연결을 확인해 주세요." } },
     };
 }
